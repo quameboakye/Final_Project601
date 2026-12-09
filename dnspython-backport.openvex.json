@@ -1,0 +1,35 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "urn:uuid:2b7b8f32-9c21-4b35-a8d7-4d7d4e5f2026",
+  "author": "Module 14 project security assessment",
+  "timestamp": "2026-12-08T00:00:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2026-114605"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/dnspython@2.8.0"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "inline_mitigations_already_exist",
+      "impact_statement": "The affected dnspython code has been patched using the corresponding upstream security fix and verified with targeted regression tests."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-128089"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/dnspython@2.8.0"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "inline_mitigations_already_exist",
+      "impact_statement": "The affected dnspython code has been patched using the corresponding upstream security fix and verified with targeted regression tests."
+    }
+  ]
+}

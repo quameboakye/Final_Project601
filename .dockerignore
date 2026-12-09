@@ -1,0 +1,28 @@
+# Python virtual environments
+venv/
+.venv/
+**/venv/
+**/.venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Git and test files
+.git/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+
+# Old virtual environments
+venv_old/
+**/venv_old/
+
+# Python 3.10 virtual environment
+venv310/
+**/venv310/
