@@ -194,3 +194,86 @@ def test_missing_password_registration(db_session):
     # Adjust the expected error message
     with pytest.raises(ValueError, match="Password must be at least 6 characters long"):
         User.register(db_session, test_data)
+
+
+def test_user_hashed_password_constructor(fake_user_data):
+    user = User(
+        first_name=fake_user_data["first_name"],
+        last_name=fake_user_data["last_name"],
+        email=fake_user_data["email"],
+        username=fake_user_data["username"],
+        hashed_password="stored-hash"
+    )
+
+    assert user.password == "stored-hash"
+    assert user.hashed_password == "stored-hash"
+
+
+def test_user_update(test_user):
+    original_updated_at = test_user.updated_at
+
+    result = test_user.update(first_name="Updated", last_name="Name")
+
+    assert result is test_user
+    assert test_user.first_name == "Updated"
+    assert test_user.last_name == "Name"
+    assert test_user.updated_at >= original_updated_at
+
+
+def test_user_hash_password_and_verify_password():
+    hashed = User.hash_password("SecurePass123!")
+
+    user = User(password=hashed)
+
+    assert user.verify_password("SecurePass123!") is True
+    assert user.verify_password("WrongPass123!") is False
+
+
+def test_authenticate_unknown_user(db_session):
+    result = User.authenticate(
+        db_session,
+        "missing_user",
+        "SecurePass123!"
+    )
+
+    assert result is None
+
+
+def test_authenticate_wrong_password(db_session, fake_user_data):
+    fake_user_data["password"] = "SecurePass123!"
+    User.register(db_session, fake_user_data)
+    db_session.commit()
+
+    result = User.authenticate(
+        db_session,
+        fake_user_data["username"],
+        "WrongPass123!"
+    )
+
+    assert result is None
+
+
+def test_verify_token_missing_subject():
+    from jose import jwt
+    from app.core.config import settings
+
+    token = jwt.encode(
+        {"type": "access"},
+        settings.JWT_SECRET_KEY,
+        algorithm=settings.ALGORITHM
+    )
+
+    assert User.verify_token(token) is None
+
+
+def test_verify_token_invalid_uuid_subject():
+    from jose import jwt
+    from app.core.config import settings
+
+    token = jwt.encode(
+        {"sub": "not-a-valid-uuid"},
+        settings.JWT_SECRET_KEY,
+        algorithm=settings.ALGORITHM
+    )
+
+    assert User.verify_token(token) is None
