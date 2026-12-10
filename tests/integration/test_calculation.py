@@ -198,3 +198,48 @@ def test_calculation_factory_exponentiation():
 
     assert isinstance(calculation, Exponentiation)
     assert calculation.get_result() == 8
+
+
+def test_abstract_calculation_get_result():
+    from app.models.calculation import AbstractCalculation
+
+    calculation = object.__new__(AbstractCalculation)
+
+    with pytest.raises(NotImplementedError):
+        calculation.get_result()
+
+
+def test_abstract_calculation_representation():
+    from app.models.calculation import AbstractCalculation
+
+    calculation = object.__new__(AbstractCalculation)
+    calculation.type = "addition"
+    calculation.inputs = [2, 3]
+
+    assert repr(calculation) == "<Calculation(type=addition, inputs=[2, 3])>"
+
+
+@pytest.mark.parametrize(
+    "calculation_class, inputs, message",
+    [
+        (Addition, [10], "at least two numbers"),
+        (Subtraction, "not-a-list", "list of numbers"),
+        (Multiplication, "not-a-list", "list of numbers"),
+        (Multiplication, [5], "at least two numbers"),
+        (Division, "not-a-list", "list of numbers"),
+    ],
+)
+def test_calculation_invalid_inputs(calculation_class, inputs, message):
+    calculation = calculation_class(user_id=dummy_user_id(), inputs=inputs)
+
+    with pytest.raises(ValueError, match=message):
+        calculation.get_result()
+
+
+def test_exponentiation_rejects_non_list_inputs():
+    from app.models.calculation import Exponentiation
+
+    calculation = Exponentiation(user_id=dummy_user_id(), inputs="not-a-list")
+
+    with pytest.raises(ValueError, match="Inputs must be a list of numbers"):
+        calculation.get_result()
