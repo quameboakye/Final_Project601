@@ -257,7 +257,7 @@ Authentication functionality includes:
 
 ### BREAD Calculations
 
-The calculations functionality supports:
+The application supports the five BREAD operations:
 
 | Operation | Description |
 |---|---|
@@ -266,6 +266,30 @@ The calculations functionality supports:
 | Edit | Update a calculation |
 | Add | Create a calculation |
 | Delete | Delete a calculation |
+
+Supported calculation types:
+
+| Calculation Type | Example Inputs | Result |
+|---|---|---|
+| Addition | `[10, 20, 30]` | `60` |
+| Subtraction | `[20, 5]` | `15` |
+| Multiplication | `[7, 8]` | `56` |
+| Division | `[20, 4]` | `5` |
+| Exponentiation | `[2, 3]` | `8` |
+
+#### Exponentiation Feature
+
+Exponentiation is the additional calculation type implemented for the final project. It accepts exactly two numeric inputs: a base and an exponent.
+
+For example:
+
+- `[2, 3]` produces `8`.
+- `[5, 0]` produces `1`.
+- `[2, -2]` produces `0.25`.
+
+The application validates the number of inputs and rejects invalid or non-finite results. Invalid exponentiation updates return an HTTP 400 response without replacing the original calculation.
+
+The feature is integrated into the calculation model, Pydantic schemas, API, dashboard, edit preview, and calculation details page.
 
 The application uses PostgreSQL for persistent data storage and SQLAlchemy for database operations.
 
