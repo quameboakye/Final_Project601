@@ -54,6 +54,7 @@
           <option value="subtraction">Subtraction</option>
           <option value="multiplication">Multiplication</option>
           <option value="division">Division</option>
+          <option value="exponentiation">Exponentiation</option>
         </select>
       </div>
       <!-- Inputs -->
@@ -410,6 +411,18 @@ document.addEventListener('DOMContentLoaded', function() {
       .map(num => parseFloat(num.trim()))
       .filter(num => !isNaN(num));
 
+    const calculationType = document.getElementById('calcType').value;
+
+    if (calculationType === 'exponentiation' && inputs.length !== 2) {
+      showError('Exponentiation requires exactly two numbers: a base and an exponent');
+      const inputField = document.getElementById('calcInputs');
+      inputField.classList.add('border-red-500');
+      inputField.focus();
+      setTimeout(() => inputField.classList.remove('border-red-500'), 3000);
+      inputField.addEventListener('input', () => inputField.classList.remove('border-red-500'), { once: true });
+      return;
+    }
+
     if (inputs.length < 2) {
       showError('Please enter at least two valid numbers, separated by commas');
       
@@ -426,7 +439,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     const newCalc = {
-      type: document.getElementById('calcType').value,
+      type: calculationType,
       inputs
     };
 
