@@ -116,8 +116,8 @@ jobs:
         with:
           push: true
           tags: |
-            slasha1982/module14_is601:latest
-            slasha1982/module14_is601:${{ github.sha }}
+            slasha1982/final_project601:latest
+            slasha1982/final_project601:${{ github.sha }}
           platforms: linux/amd64,linux/arm64
-          cache-from: type=registry,ref=slasha1982/module14_is601:cache
+          cache-from: type=registry,ref=slasha1982/final_project601:cache
           cache-to: type=inline,mode=max

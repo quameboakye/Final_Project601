@@ -1,4 +1,4 @@
-# Module 14: FastAPI BREAD Calculations Application
+# Final_Project601: FastAPI Application
 
 ## Project Overview
 
@@ -39,19 +39,19 @@ The application includes user authentication, database integration, automated te
 
 **GitHub Repository:**
 
-https://github.com/quameboakye/module14_is601
+https://github.com/quameboakye/Final_Project601
 
 **Docker Hub Repository:**
 
-https://hub.docker.com/r/slasha1982/module14_is601
+https://hub.docker.com/r/slasha1982/final_project601
 
 The project uses the `main` branch for development and deployment.
 
 Clone the repository:
 
 ```bash
-git clone git@github.com:quameboakye/module14_is601.git
-cd module14_is601
+git clone git@github.com:quameboakye/Final_Project601.git
+cd Final_Project601
 ```
 
 ---
@@ -167,7 +167,7 @@ The project includes three services:
 
 | Service | Container | Port |
 |---|---|---|
-| FastAPI Application | `module14_is601` | 8000 |
+| FastAPI Application | `Final_Project601` | 8000 |
 | PostgreSQL | PostgreSQL 17 | 5432 |
 | pgAdmin | pgAdmin | 5050 |
 
@@ -364,7 +364,7 @@ The following command runs the security regression tests inside the built Docker
 docker run --rm \
   --entrypoint python \
   -v "$PWD/security:/security:ro" \
-  module14_is601-web:latest \
+  final_project601-web:latest \
   -m unittest discover -s /security/tests -v
 ```
 
@@ -435,8 +435,8 @@ The workflow contains three jobs.
 The workflow publishes:
 
 ```text
-slasha1982/module14_is601:latest
-slasha1982/module14_is601:<commit-sha>
+slasha1982/final_project601:latest
+slasha1982/final_project601:<commit-sha>
 ```
 
 The workflow uses GitHub repository secrets:
@@ -454,11 +454,11 @@ GitHub Repository → Settings → Secrets and variables → Actions.
 
 GitHub Actions:
 
-https://github.com/quameboakye/module14_is601/actions
+https://github.com/quameboakye/Final_Project601/actions
 
 Docker Hub:
 
-https://hub.docker.com/r/slasha1982/module14_is601
+https://hub.docker.com/r/slasha1982/final_project601
 
 A successful pipeline requires all three jobs—Test, Security, and Deploy—to pass.
 
@@ -469,7 +469,7 @@ A successful pipeline requires all three jobs—Test, Security, and Deploy—to 
 The main project structure is:
 
 ```text
-module14_is601/
+Final_Project601/
 │
 ├── .github/
 │   └── workflows/
@@ -530,7 +530,7 @@ git add README.md
 Commit the README update:
 
 ```bash
-git commit -m "Update Module 14 project README"
+git commit -m "Update Final_Project601 project README"
 ```
 
 Push to GitHub:
@@ -547,7 +547,7 @@ gh run list --limit 5
 
 GitHub repository:
 
-https://github.com/quameboakye/module14_is601
+https://github.com/quameboakye/Final_Project601
 
 ---
 
@@ -562,7 +562,7 @@ https://github.com/quameboakye/module14_is601
 | Run integration tests | `pytest tests/integration/` |
 | Run E2E tests | `pytest tests/e2e/` |
 | Generate coverage | `pytest --cov=app --cov-report=html` |
-| Build Docker image | `docker build -t module14_is601-web:latest .` |
+| Build Docker image | `docker build -t final_project601-web:latest .` |
 | Start Docker Compose | `docker compose up --build -d` |
 | Check containers | `docker compose ps` |
 | View application logs | `docker compose logs -f web` |
@@ -588,9 +588,9 @@ https://github.com/quameboakye/module14_is601
 
 ## 15. Quick Links
 
-- [GitHub Repository](https://github.com/quameboakye/module14_is601)
-- [GitHub Actions](https://github.com/quameboakye/module14_is601/actions)
-- [Docker Hub Repository](https://hub.docker.com/r/slasha1982/module14_is601)
+- [GitHub Repository](https://github.com/quameboakye/Final_Project601)
+- [GitHub Actions](https://github.com/quameboakye/Final_Project601/actions)
+- [Docker Hub Repository](https://hub.docker.com/r/slasha1982/final_project601)
 - [FastAPI Documentation](https://fastapi.tiangolo.com/)
 - [Python Downloads](https://www.python.org/downloads/)
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/)
