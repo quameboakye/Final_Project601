@@ -150,3 +150,51 @@ def test_invalid_inputs_for_division():
     division = Division(user_id=dummy_user_id(), inputs=[10])
     with pytest.raises(ValueError, match="Inputs must be a list with at least two numbers."):
         division.get_result()
+
+
+def test_exponentiation_get_result():
+    from app.models.calculation import Exponentiation
+
+    calculation = Exponentiation(user_id=dummy_user_id(), inputs=[2, 3])
+    assert calculation.get_result() == 8
+
+
+def test_exponentiation_zero_and_negative_exponents():
+    from app.models.calculation import Exponentiation
+
+    zero_exponent = Exponentiation(user_id=dummy_user_id(), inputs=[5, 0])
+    negative_exponent = Exponentiation(user_id=dummy_user_id(), inputs=[2, -2])
+
+    assert zero_exponent.get_result() == 1
+    assert negative_exponent.get_result() == 0.25
+
+
+def test_exponentiation_requires_exactly_two_inputs():
+    from app.models.calculation import Exponentiation
+
+    for inputs in ([2], [2, 3, 4]):
+        calculation = Exponentiation(user_id=dummy_user_id(), inputs=inputs)
+        with pytest.raises(ValueError, match="exactly two numbers"):
+            calculation.get_result()
+
+
+def test_exponentiation_rejects_invalid_results():
+    from app.models.calculation import Exponentiation
+
+    for inputs in ([-2, 0.5], [0, -1]):
+        calculation = Exponentiation(user_id=dummy_user_id(), inputs=inputs)
+        with pytest.raises(ValueError):
+            calculation.get_result()
+
+
+def test_calculation_factory_exponentiation():
+    from app.models.calculation import Exponentiation
+
+    calculation = Calculation.create(
+        calculation_type="exponentiation",
+        user_id=dummy_user_id(),
+        inputs=[2, 3],
+    )
+
+    assert isinstance(calculation, Exponentiation)
+    assert calculation.get_result() == 8
