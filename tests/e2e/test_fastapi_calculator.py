@@ -318,3 +318,83 @@ def test_model_division():
     with pytest.raises(ValueError):
         calc_zero = Calculation.create("division", dummy_user_id, [100, 0])
         calc_zero.get_result()
+
+
+def test_create_calculation_exponentiation(base_url: str):
+    user_data = {
+        "first_name": "Calc",
+        "last_name": "Exponent",
+        "email": f"calc.exp{uuid4()}@example.com",
+        "username": f"calc_exp_{uuid4()}",
+        "password": "SecurePass123!",
+        "confirm_password": "SecurePass123!"
+    }
+    token_data = register_and_login(base_url, user_data)
+    headers = {"Authorization": f"Bearer {token_data['access_token']}"}
+    response = requests.post(
+        f"{base_url}/calculations",
+        json={"type": "exponentiation", "inputs": [2, 3]},
+        headers=headers
+    )
+
+    assert response.status_code == 201, response.text
+    assert response.json()["result"] == 8
+
+
+def test_create_calculation_exponentiation_invalid_result(base_url: str):
+    user_data = {
+        "first_name": "Calc",
+        "last_name": "InvalidExponent",
+        "email": f"calc.invalidexp{uuid4()}@example.com",
+        "username": f"invalidexp_{uuid4().hex[:12]}",
+        "password": "SecurePass123!",
+        "confirm_password": "SecurePass123!"
+    }
+    token_data = register_and_login(base_url, user_data)
+    headers = {"Authorization": f"Bearer {token_data['access_token']}"}
+    response = requests.post(
+        f"{base_url}/calculations",
+        json={"type": "exponentiation", "inputs": [-2, 0.5]},
+        headers=headers
+    )
+
+    assert response.status_code == 400
+
+
+def test_update_exponentiation_invalid_result_preserves_original(base_url: str):
+    user_data = {
+        "first_name": "Calc",
+        "last_name": "UpdateExponent",
+        "email": f"calc.updateexp{uuid4()}@example.com",
+        "username": f"updateexp_{uuid4().hex[:12]}",
+        "password": "SecurePass123!",
+        "confirm_password": "SecurePass123!"
+    }
+    token_data = register_and_login(base_url, user_data)
+    headers = {"Authorization": f"Bearer {token_data['access_token']}"}
+
+    create_response = requests.post(
+        f"{base_url}/calculations",
+        json={"type": "exponentiation", "inputs": [2, 3]},
+        headers=headers
+    )
+
+    assert create_response.status_code == 201, create_response.text
+    calculation = create_response.json()
+
+    update_response = requests.put(
+        f"{base_url}/calculations/{calculation['id']}",
+        json={"inputs": [-2, 0.5]},
+        headers=headers
+    )
+
+    assert update_response.status_code == 400
+
+    get_response = requests.get(
+        f"{base_url}/calculations/{calculation['id']}",
+        headers=headers
+    )
+
+    assert get_response.status_code == 200
+    assert get_response.json()["inputs"] == [2, 3]
+    assert get_response.json()["result"] == 8
