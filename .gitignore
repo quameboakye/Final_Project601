@@ -7,3 +7,6 @@ __pycache__/
 htmlcov
 .env
 .cache/
+
+# Local Python virtual environments
+venv310/
