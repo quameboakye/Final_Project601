@@ -97,3 +97,60 @@ def test_calculation_response_valid():
     assert calc_response.type == "subtraction"
     assert calc_response.inputs == [20, 5]
     assert calc_response.result == 15.5
+
+
+def test_calculation_type_normalization():
+    calculation = CalculationCreate(
+        type="ADDITION",
+        inputs=[2, 3],
+        user_id=uuid4()
+    )
+
+    assert calculation.type == "addition"
+
+
+@pytest.mark.parametrize("calculation_type", [123, None])
+def test_calculation_type_rejects_non_strings(calculation_type):
+    with pytest.raises(ValidationError):
+        CalculationCreate(
+            type=calculation_type,
+            inputs=[2, 3],
+            user_id=uuid4()
+        )
+
+
+def test_calculation_create_rejects_exponentiation_with_three_inputs():
+    with pytest.raises(ValidationError, match="exactly two numbers"):
+        CalculationCreate(
+            type="exponentiation",
+            inputs=[2, 3, 4],
+            user_id=uuid4()
+        )
+
+
+def test_calculation_create_rejects_division_by_zero():
+    with pytest.raises(ValidationError, match="Cannot divide by zero"):
+        CalculationCreate(
+            type="division",
+            inputs=[10, 0],
+            user_id=uuid4()
+        )
+
+
+def test_calculation_update_validator_rejects_one_input():
+    calculation = CalculationUpdate.model_construct(inputs=[10])
+
+    with pytest.raises(ValueError, match="At least two numbers"):
+        calculation.validate_inputs()
+
+
+def test_calculation_base_validator_rejects_fewer_than_two_inputs():
+    from app.schemas.calculation import CalculationBase
+
+    calculation = CalculationBase.model_construct(
+        type="addition",
+        inputs=[10]
+    )
+
+    with pytest.raises(ValueError, match="At least two numbers"):
+        calculation.validate_inputs()
