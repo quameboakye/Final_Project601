@@ -1,122 +1,148 @@
-# Module 14 – Development and Deployment Reflection
+# Final_Project601 – Development and Deployment Reflection
 
 ## 1. Introduction
 
-The Module 14 project involved developing and deploying a FastAPI Calculations Application using the BREAD operations: Browse, Read, Edit, Add, and Delete.
+The Final_Project601 assignment involved developing, testing, securing, containerizing, and deploying a full-stack FastAPI calculations application.
 
-The project provided practical experience with API development, database integration, authentication, automated testing, containerization, security scanning, and continuous integration and continuous deployment (CI/CD).
+The application supports user authentication and the BREAD operations: Browse, Read, Edit, Add, and Delete. It uses PostgreSQL for persistent storage and provides a browser-based interface for managing calculations.
 
-The main objective was to develop an application that could manage user calculations while following the project requirements and maintaining a reliable deployment process.
+The final project was maintained in its own GitHub repository, separate from the original Module 14 project. This allowed the application to be extended and documented as an independent submission while preserving its development history.
 
-## 2. Key Development Experiences
+## 2. Project Development Process
 
-### Application Development and Integration
+### Repository setup and application foundation
 
-One of the important experiences was working with FastAPI, SQLAlchemy, PostgreSQL, and Pydantic to develop the application.
+The work began by establishing the Final_Project601 repository and updating the project references and deployment configuration.
 
-The application supports user authentication and calculation management. Implementing the BREAD operations provided practical experience with the API operations required to create, retrieve, update, and delete calculation records.
+The application foundation included FastAPI, SQLAlchemy, PostgreSQL, Pydantic validation, JWT authentication, Jinja2 templates, and a Docker-based development environment.
 
-I also worked with frontend templates using Jinja2 and Tailwind CSS to provide a user interface for interacting with the application.
+Keeping the final project in a separate repository helped maintain a clear source-control history and distinguish the final submission from the original application foundation.
 
-This helped me understand how the frontend, API endpoints, authentication mechanisms, and database layer work together in a full-stack application.
+### Implementing exponentiation
 
-### Database and Containerization
+A major development milestone was adding exponentiation as an additional calculation type.
 
-Docker and Docker Compose were important parts of the development and deployment process.
+The implementation required changes across several application layers:
 
-I configured the application and PostgreSQL database to run in separate containers and used Docker Compose to manage the services. This provided a consistent environment for running the application and its database.
+- Calculation model and operation identity.
+- Pydantic schema validation.
+- API calculation handling.
+- Dashboard operation selection.
+- Edit-page calculation preview.
+- Calculation detail display.
+- Automated model, schema, and API tests.
 
-Working with container configuration also improved my understanding of Dockerfiles, environment variables, container networking, health checks, and service dependencies.
+Exponentiation accepts a base and an exponent. Testing included positive, zero, and negative exponents, as well as invalid inputs and updates.
 
-## 3. Challenges Encountered and How They Were Addressed
+This work demonstrated how a new feature must be integrated consistently across the data model, validation, API, frontend, and automated tests.
 
-### Python and Dependency Compatibility
+### Expanding automated tests
 
-One challenge involved managing Python package compatibility.
+After implementing the feature, I expanded the test suite across several areas.
 
-The project uses Python 3.10 and includes dependencies that require careful version management. In particular, the existing aioredis dependency created compatibility concerns with newer Python versions.
+The work included additional calculation model tests, schema validation tests, authentication dependency tests, user authentication tests, JWT integration tests, application route tests, Redis integration tests, and user schema validation tests.
 
-I maintained the Python 3.10 environment and worked within the project's dependency requirements rather than changing the Python version without considering compatibility.
+The final recorded local test run completed with 192 passed tests and one skipped test. Application coverage was 97%.
 
-This experience demonstrated the importance of checking package compatibility before upgrading Python or changing application dependencies.
+The dependency check also reported no broken requirements. One non-blocking deprecation warning remained in the test environment.
 
-### Dependency Security Vulnerabilities
+These results reinforced the importance of testing individual components as well as the interactions between application layers.
 
-Another significant challenge occurred during the Docker image security scan.
+## 3. Challenges and Solutions
 
-Trivy identified two HIGH-severity vulnerabilities associated with the project's pinned dnspython dependency, version 2.8.0. The available fixed releases introduced a Python version compatibility concern for this project.
+### Python and dependency compatibility
 
-Instead of simply ignoring the findings or weakening the security scan, I investigated the upstream security fixes and implemented targeted backports.
+Managing Python and package compatibility was an important part of the development process.
 
-The changes addressed DNS compression pointer-chain validation and WKS bitmap and service-number validation.
+The project uses Python 3.10, and dependency versions needed to remain compatible with the existing application. Earlier work with the application foundation had demonstrated that changing Python versions or upgrading packages without checking compatibility could introduce runtime problems.
 
-I also added regression tests to verify the security fixes and created an OpenVEX document to explain why the identified vulnerabilities were considered mitigated in the project.
+I therefore used a dedicated Python 3.10 virtual environment and maintained pinned project dependencies.
 
-This demonstrated that dependency security requires more than installing the latest package version. Compatibility, vulnerability analysis, mitigation, and regression testing must all be considered.
+### Dependency security vulnerabilities
 
-### Automated Testing and Continuous Integration
+The Docker image security scan identified two HIGH-severity findings associated with the pinned dnspython dependency.
 
-Configuring the GitHub Actions workflow was another important part of the project.
+Simply ignoring the findings or weakening the vulnerability scan would not have been an appropriate solution.
 
-The workflow was organized into three main stages:
+I investigated the affected functionality and implemented targeted security backports for DNS compression pointer-chain validation and WKS bitmap and service-number validation.
 
-- **Test:** Runs the project's automated tests, including unit, integration, and end-to-end tests.
-- **Security:** Builds the Docker image, executes the dnspython security regression tests, and runs Trivy vulnerability scanning.
-- **Deploy:** Publishes the Docker image to Docker Hub when the preceding stages pass.
+I added regression tests and an OpenVEX document to record the mitigation. The CI security job executes the regression tests and uses Trivy with the project's vulnerability threshold.
 
-During this process, I encountered workflow failures that required investigation. One deployment issue involved Docker Hub authentication because the GitHub Actions workflow required valid repository secrets.
+This challenge demonstrated that security remediation requires understanding the vulnerability, maintaining compatibility, testing the fix, and documenting the mitigation.
 
-I resolved the authentication configuration by creating a Docker Hub access token and configuring the required GitHub repository secrets.
+### Docker and deployment configuration
 
-This experience improved my understanding of CI/CD pipelines, GitHub Actions secrets, workflow dependencies, and automated image publishing.
+Docker and Docker Compose were used to run the application and PostgreSQL database in separate containers.
 
-### Docker Image Security
+The deployment work included configuring environment variables, service dependencies, health checks, container networking, and a non-root application user.
 
-Securing the Docker image required additional attention.
+The final image was published to Docker Hub with both a latest tag and a commit-specific tag. The workflow was configured to build for multiple platforms.
 
-I worked on the Dockerfile to use a non-root application user, configure the application health check, and address security scanner findings.
+For final runtime verification, I ran the published image separately using a dedicated network and database volume. This kept the final-project test deployment separate from the Module 14 application running on its own ports.
 
-I also used Trivy to scan the built image and reviewed the results to distinguish active vulnerabilities from findings addressed through the documented mitigation.
+### CI/CD configuration
 
-The final security workflow retained the HIGH and CRITICAL severity threshold rather than weakening the scan requirements.
+The GitHub Actions workflow was organized into three dependent jobs:
 
-### Web Template and Registration Page Troubleshooting
+1. **Test:** Installs dependencies and runs unit, integration, and end-to-end tests.
+2. **Security:** Builds the Docker image, runs security regression tests, and performs Trivy scanning with OpenVEX.
+3. **Deploy:** Publishes the image to Docker Hub after the preceding jobs succeed.
 
-During application testing, I encountered a template-rendering error that caused the homepage to return an HTTP 500 response. After comparing the dependency versions with the Module 14 reference implementation, I aligned FastAPI to version 0.115.8 and explicitly pinned Starlette to version 0.45.3. These changes resolved the template-rendering issue, and the homepage subsequently returned HTTP 200. I verified that the health endpoint also returned HTTP 200.
+An early deployment issue involved Docker Hub authentication. I addressed the configuration by using a Docker Hub access token and the required GitHub repository secrets.
 
-I also encountered a browser-access issue when opening the registration page. Chrome initially displayed a Not Found response, even though the registration route existed in the application. I checked the application routes, Docker container status, port mapping, and the page response using curl. The registration page returned HTTP 200 from the application. Opening the page in a fresh Chrome Incognito session resolved the browser access issue.
+The successful workflow run confirmed that the Test, Security, and Deploy jobs could complete in sequence.
 
-This experience reinforced the importance of checking application routes, dependency compatibility, container configuration, and browser sessions separately when troubleshooting web application problems. It also demonstrated the value of comparing the implementation against the Module 14 reference before changing application code.
+### Application and browser troubleshooting
 
-## 4. Testing and Deployment Experience
+During runtime testing, I encountered a template-rendering issue that caused an HTTP 500 response. Investigating the dependency versions and comparing the application behavior with the reference implementation helped identify the compatibility problem. The dependency configuration was corrected, after which the homepage returned HTTP 200.
 
-Testing was an important part of confirming that the application worked as expected.
+I also checked application routes, container status, port mappings, health checks, and browser access while troubleshooting registration and application access.
 
-The project includes unit, integration, and end-to-end tests. The security regression tests also provide additional verification for the targeted dnspython backports.
+These experiences reinforced the importance of diagnosing the application, dependency environment, container configuration, and browser behavior separately.
 
-Docker was used to build and run the application image, while Docker Compose supported local application and database services.
+## 4. Final Application Verification
 
-GitHub Actions automated the testing, security scanning, and deployment process. The successful workflow execution confirmed that the configured Test, Security, and Deploy stages could complete successfully.
+The published Docker image was pulled and run as an isolated deployment.
 
-The Docker Hub repository provides a location for the published application image, making the container available for deployment and testing outside the local development environment.
+Browser and runtime checks included:
+
+- Logging in and accessing the dashboard.
+- Performing addition, subtraction, multiplication, and division.
+- Creating an exponentiation calculation.
+- Viewing individual calculation details.
+- Editing an existing calculation.
+- Deleting a calculation.
+- Confirming rejection of invalid exponentiation input.
+- Checking the application health endpoint.
+- Opening the Swagger API documentation.
+
+The exponentiation example using inputs 2 and 3 returned 8. Editing an exponentiation calculation also updated the existing record successfully, and deletion was confirmed.
+
+A division-by-zero attempt was rejected and did not create a calculation history record. However, the frontend displayed an unformatted `[object Object]` error message. This remains a known user-interface error-display limitation.
+
+The health endpoint returned `{"status":"ok"}` during the final deployment check.
+
+The final recorded automated test results were 192 passed, one skipped, and 97% application coverage. The successful GitHub Actions workflow included all three configured jobs.
 
 ## 5. Lessons Learned
 
-Several important lessons emerged from this project:
+The project provided several important lessons:
 
-1. **Dependency management is important:** Package versions must be selected with consideration for Python compatibility and the requirements of the existing application.
-2. **Security should be integrated into development:** Vulnerability scanning should be part of the development and deployment workflow rather than something performed only after an application is complete.
-3. **Automated tests improve reliability:** Unit, integration, end-to-end, and security regression tests help identify problems before deployment.
-4. **Containerization improves consistency:** Docker and Docker Compose provide a repeatable way to configure and run application services.
-5. **CI/CD requires careful configuration:** GitHub Actions workflows, environment variables, repository secrets, and deployment permissions must be configured correctly.
-6. **Troubleshooting develops practical skills:** Investigating dependency conflicts, security findings, Docker build issues, and workflow failures strengthened my ability to diagnose and resolve software engineering problems.
+1. **Incremental development:** Breaking the work into meaningful milestones made it easier to implement features, test changes, and maintain a useful Git history.
+2. **Full-stack integration:** A feature must work across the model, validation, API, database, and frontend layers.
+3. **Dependency management:** Package upgrades must be evaluated for compatibility with the existing Python environment.
+4. **Security engineering:** Vulnerability findings should be investigated and addressed through tested mitigations rather than simply suppressing scanner results.
+5. **Automated testing:** Unit, integration, end-to-end, and security regression tests provide different forms of confidence in the application.
+6. **Containerization:** Docker and Docker Compose make application environments more repeatable and support isolated deployment verification.
+7. **CI/CD:** Automated workflows connect testing, security checks, and image publishing into a consistent delivery process.
+8. **Troubleshooting:** Diagnosing real dependency, browser, container, and deployment issues strengthened my practical software engineering skills.
 
 ## 6. Conclusion
 
-Overall, Module 14 provided valuable practical experience in developing, testing, securing, containerizing, and deploying a FastAPI application.
+Final_Project601 provided practical experience in developing and extending a full-stack application while maintaining a structured development and deployment process.
 
-The most challenging aspects were managing dependency compatibility, addressing security vulnerabilities without weakening the project's security requirements, and configuring the GitHub Actions deployment workflow.
+The project progressed from an established application foundation to an independent repository with an additional calculation type, expanded automated tests, targeted security mitigations, Docker deployment, and a multi-stage GitHub Actions workflow.
 
-Working through these challenges improved my understanding of modern software development practices, particularly automated testing, container security, dependency management, and CI/CD.
+The final verification demonstrated successful automated testing, security scanning, Docker Hub publishing, and browser-based application functionality. The remaining frontend error-formatting limitation also highlighted the importance of refining user-facing error handling after core functionality is complete.
 
-The project also demonstrated the importance of treating software development as a complete process that extends beyond writing application code to include testing, security validation, deployment, and documentation.
+Overall, the project strengthened my understanding of the complete software development lifecycle, from implementation and testing through security, containerization, deployment, and documentation.

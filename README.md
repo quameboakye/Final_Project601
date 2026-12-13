@@ -621,3 +621,79 @@ https://github.com/quameboakye/Final_Project601
 - [Git Downloads](https://git-scm.com/downloads)
 - [Trivy Documentation](https://trivy.dev/)
 - [OpenVEX](https://openvex.dev/)
+
+---
+
+## 16. Development History and Final Verification
+
+### Development milestones
+
+The project was developed incrementally in a separate GitHub repository, using the Module 14 application as its starting foundation.
+
+The Git history records these major milestones:
+
+1. Initialized the independent Final_Project601 repository.
+2. Updated project references and deployment configuration.
+3. Implemented exponentiation in the calculation model.
+4. Added exponentiation schema validation.
+5. Handled invalid exponentiation updates and added model tests.
+6. Integrated exponentiation into the API and browser interface.
+7. Expanded calculation model and schema tests.
+8. Expanded authentication dependency and user authentication tests.
+9. Added JWT, application route, Redis, and user schema tests.
+10. Added dnspython security backports and regression tests.
+11. Configured Docker image security scanning and OpenVEX.
+12. Automated testing, security verification, and Docker Hub deployment through GitHub Actions.
+
+### Final automated verification
+
+The latest recorded local test run produced these results:
+
+| Check | Result |
+|---|---|
+| Automated tests | 192 passed, 1 skipped |
+| Application test coverage | 97% |
+| Dependency consistency | No broken requirements |
+| GitHub Actions | Test, Security, and Deploy passed |
+| Docker image | Published to Docker Hub |
+
+The local test run reported one non-blocking Starlette deprecation warning concerning the use of httpx with starlette.testclient.
+
+The successful GitHub Actions run recorded during project verification was run 48654450830.
+
+### Docker deployment and browser verification
+
+The published image was pulled from Docker Hub and run separately from the Module 14 application.
+
+The isolated deployment used:
+
+- Application: `http://localhost:8001`
+- Health endpoint: `http://localhost:8001/health`
+- A separate PostgreSQL container and host port.
+- A dedicated Docker network and persistent database volume.
+
+The following application behavior was checked in the browser:
+
+- User login and dashboard access.
+- Addition, subtraction, multiplication, and division.
+- Exponentiation, including a calculation producing 8 from inputs 2 and 3.
+- Individual calculation detail pages.
+- Editing an existing exponentiation calculation.
+- Deleting a calculation.
+- Rejection of invalid exponentiation input.
+- Application health endpoint.
+- Swagger API documentation.
+
+A division-by-zero attempt was rejected and did not create a history record. The browser displayed an unformatted `[object Object]` error message for this case. This remains a known frontend error-display limitation.
+
+### Source control and deployment
+
+Development was recorded through incremental commits on the main branch and pushed to:
+
+https://github.com/quameboakye/Final_Project601
+
+The deployment workflow publishes the image to:
+
+https://hub.docker.com/r/slasha1982/final_project601
+
+The GitHub Actions pipeline is configured so deployment follows successful testing and security verification.
